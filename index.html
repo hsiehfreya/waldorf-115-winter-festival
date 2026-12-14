@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>115 冬慶 慈悲心喜．日日好日（家長版）</title>
+<meta name="claude:search" content="華德福學校冬季節慶的家長版活動網頁，深夜靛紫底色搭配燭光橘字與粉彩畫。可瀏覽節慶意象、主要活動時程、冬季螺旋說明與班級螺旋時間表，以及全校感恩活動。類似節慶活動手冊。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="author" content="慈心華德福高中">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+  /* Layout: 冬夜單色世界——首頁開場圖左文右，下接節慶意象，最後兩個按鈕；活動時程與冬季螺旋各為一頁，燭光色只用在時間與重點 */
+  :root {
+    --night: #17142a;        /* 冬夜靛紫，取自畫作下緣 */
+    --night-raised: #211d38;
+    --line: #3a3358;
+    --ink: #efe6d6;          /* 燭光下的紙色 */
+    --ink-soft: #b9aecb;
+    --ember: #f0a35a;        /* 畫作中心的光 */
+    --ember-deep: #d9773f;
+    --earth: #5b4636;
+    --font-display: "LXGW WenKai TC", "Kaiti TC", "BiauKai", "STKaiti", serif;
+    --font-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+    color-scheme: dark;
+  }
+  html { background: var(--night); }
+  body {
+    background: var(--night);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.75;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+
+  /* 首頁開場：圖在左、標題與日期在右 */
+  .home-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: center;
+    padding-block: 2.5rem 1rem;
+  }
+  .home-hero figure { margin: 0; }
+  .home-hero img {
+    display: block; width: 100%; max-width: 100%; height: auto;
+    border-radius: 4px; box-shadow: 0 0 60px rgba(240, 163, 90, 0.18);
+  }
+  .eyebrow { font-size: 0.85rem; letter-spacing: 0.2em; color: var(--ember); margin: 0 0 1rem; }
+  h1 {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(2.2rem, 5.5vw, 3.6rem); line-height: 1.3; margin: 0; text-wrap: balance;
+  }
+  h1 .sub { display: block; font-size: 0.55em; font-weight: 400; color: var(--ink-soft); margin-top: 0.6rem; letter-spacing: 0.08em; }
+  .dates { margin: 1.75rem 0 0; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .dates strong { color: var(--ink); font-weight: 500; }
+
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin: 2.5rem 0 0; }
+  .btn {
+    font-family: var(--font-display); font-size: 1.2rem; text-decoration: none;
+    padding: 0.8rem 1.8rem; border-radius: 999px; border: 1px solid var(--ember);
+    color: var(--ember); min-width: 11rem; text-align: center;
+  }
+  .btn.primary { background: var(--ember); color: var(--night); font-weight: 700; }
+  .btn:hover { background: var(--ember-deep); border-color: var(--ember-deep); color: var(--night); }
+  .btn:focus-visible, .back:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .back { display: inline-block; color: var(--ink-soft); text-decoration: none; font-size: 0.95rem; margin-bottom: 1.5rem; }
+  .back:hover { color: var(--ember); }
+  .subnav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+
+  section.view { padding-block: 2.5rem 4rem; }
+
+  /* 意象 */
+  .intent { max-width: 36em; margin: 0 auto; font-family: var(--font-display); font-size: 1.15rem; line-height: 2.05; }
+  .intent h2 { font-size: 1.6rem; margin: 2.5rem 0 1.5rem; text-align: center; color: var(--ember); font-weight: 700; }
+  .intent p { margin: 0 0 1.4em; }
+  .intent .quote { color: var(--ember); }
+  .intent .practice { padding-left: 1em; border-left: 1px solid var(--earth); }
+  .intent .practice b { color: var(--ember); font-weight: 700; }
+  .intent .turn { text-align: center; color: var(--ember); font-size: 1.3rem; margin: 2.2em 0; }
+  .intent .closing { text-align: center; font-size: 1.5rem; font-weight: 700; margin-top: 2em; letter-spacing: 0.1em; }
+
+  /* 活動時程 */
+  .schedule h2, .spiral h2, .thanks h2, .staff h2 { font-family: var(--font-display); font-size: 1.6rem; color: var(--ember); margin: 0 0 0.5rem; }
+  .lede { color: var(--ink-soft); margin: 0 0 2rem; }
+  .thanks .verse { font-family: var(--font-display); font-size: 1.1rem; line-height: 2.05; max-width: 36em; margin: 1.5rem 0 2.5rem; padding-left: 1em; border-left: 1px solid var(--earth); }
+  .thanks .verse p { margin: 0 0 1.2em; }
+  .thanks .verse b { color: var(--ember); font-weight: 700; }
+  .day { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1.5rem; padding-block: 1.75rem; border-top: 1px solid var(--line); }
+  .day-head { font-variant-numeric: tabular-nums; }
+  .day-date { font-family: var(--font-display); font-size: 1.5rem; line-height: 1.3; }
+  .day-name { color: var(--ember); font-family: var(--font-display); font-size: 1.1rem; }
+  .day-note { color: var(--ink-soft); font-size: 0.9rem; margin: 0 0 0.75rem; }
+  .items { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
+  .item { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1rem; }
+  .time { color: var(--ember); font-variant-numeric: tabular-nums; font-weight: 500; }
+  .what { font-weight: 500; }
+  .who { color: var(--ink-soft); font-size: 0.9rem; }
+  .where { display: inline-block; font-size: 0.85rem; color: var(--ink-soft); }
+  .where::before { content: "地點："; }
+  .staff .day-name small { font-size: 0.85rem; color: var(--ink-soft); }
+  .staff .item > span:last-child { font-weight: 400; }
+  .slots { margin: 0.25rem 0 0; padding: 0; list-style: none; font-size: 0.9rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+
+  /* 冬季螺旋 */
+  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 2rem; }
+  .chips a {
+    text-decoration: none; color: var(--ink-soft); font-size: 0.95rem;
+    padding: 0.4rem 0.95rem; border: 1px solid var(--line); border-radius: 999px;
+  }
+  .chips a:hover { color: var(--ink); border-color: var(--ink-soft); }
+  .chips a[aria-current="page"] { color: var(--night); background: var(--ember); border-color: var(--ember); font-weight: 500; }
+  .chips a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .sub h3 { font-family: var(--font-display); font-size: 1.4rem; margin: 0 0 1rem; }
+  .sub h4 { font-family: var(--font-display); font-size: 1.15rem; color: var(--ember); margin: 2rem 0 0.75rem; font-weight: 700; }
+  .sub h3 + h4 { margin-top: 0.5rem; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 4px; }
+  table.grid { border-collapse: collapse; width: 100%; min-width: 640px; font-variant-numeric: tabular-nums; }
+  table.grid.narrow { min-width: 0; }
+  table.grid th, table.grid td { border: 1px solid var(--line); padding: 0.6rem 0.7rem; text-align: center; vertical-align: middle; }
+  table.grid thead th { background: var(--night-raised); font-weight: 500; font-size: 0.9rem; color: var(--ink-soft); }
+  table.grid tbody th { font-weight: 500; color: var(--ember); white-space: nowrap; font-size: 0.9rem; }
+  table.grid td { font-weight: 700; font-size: 1.05rem; }
+  table.grid td span { display: block; font-weight: 400; font-size: 0.78rem; color: var(--ink-soft); }
+  table.grid td.off { font-weight: 400; font-size: 0.9rem; color: var(--ink-soft); background: var(--night-raised); }
+  table.grid tr.duty td { font-weight: 400; font-size: 0.9rem; color: var(--ink-soft); }
+  .note { color: var(--ink-soft); font-size: 0.9rem; margin: 0.75rem 0 0; }
+  ul.plain, ol.steps { margin: 0; padding-left: 1.3em; display: grid; gap: 0.5rem; max-width: 46em; }
+  ol.steps b, ul.plain b { color: var(--ember); font-weight: 500; }
+  .flows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .flow, .inst { border: 1px solid var(--line); border-radius: 4px; padding: 1rem 1.2rem; background: var(--night-raised); min-width: 0; }
+  .flow h4, .inst h4 { margin-top: 0; }
+  .flow ol { margin: 0; padding-left: 1.3em; display: grid; gap: 0.3rem; }
+  .instruments { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+  .inst p { margin: 0; }
+  .figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1rem; margin-top: 1.25rem; align-items: start; }
+  .figs.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .figs figure { margin: 0; min-width: 0; }
+  .figs.compact { grid-template-columns: repeat(auto-fill, minmax(140px, 220px)); }
+  .figs.compact figure.wide { grid-column: span 2; }
+  .figs.compact img { aspect-ratio: 4 / 3; object-fit: contain; background: var(--night-raised); }
+  .figs img { display: block; width: 100%; max-width: 100%; height: auto; border-radius: 4px; border: 1px solid var(--line); }
+  .figs figcaption { font-size: 0.85rem; color: var(--ink-soft); margin-top: 0.4rem; }
+  .meaning { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+  .meaning-art { margin: 0; position: sticky; top: 1rem; }
+  .meaning-art img { display: block; width: 100%; max-width: 100%; height: auto; border-radius: 4px; box-shadow: 0 0 50px rgba(240, 163, 90, 0.15); }
+  .meaning-text { font-family: var(--font-display); font-size: 1.08rem; line-height: 2; max-width: 34em; }
+  .meaning-text p { margin: 0 0 1em; }
+  .meaning-text .note { font-family: var(--font-body); margin: -0.5rem 0 1rem; }
+
+  footer { border-top: 1px solid var(--line); padding-block: 1.5rem 2.5rem; color: var(--ink-soft); font-size: 0.85rem; }
+
+  @media (max-width: 720px) {
+    .home-hero { grid-template-columns: minmax(0, 1fr); padding-block: 1.5rem 0; }
+    .home-hero figure { max-width: 420px; margin: 0 auto; }
+    .day { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+    .day-head { display: flex; gap: 0.75rem; align-items: baseline; flex-wrap: wrap; }
+    .item { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
+    .intent { font-size: 1.08rem; line-height: 1.95; }
+    .flows, .instruments { grid-template-columns: minmax(0, 1fr); }
+    .meaning { grid-template-columns: minmax(0, 1fr); }
+    .figs.compact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .meaning-art { position: static; max-width: 420px; margin: 0 auto; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    section.view { animation: rise 0.5s ease-out both; }
+    @keyframes rise { from { opacity: 0.4; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <main>
+    <section class="view" id="view-intent" aria-label="節慶意象">
+      <div class="home-hero">
+        <figure>
+          <img src="hero.jpg" alt="粉彩畫：冬夜的山丘上，一位小矮人站在老樹旁，舉起一盞光，四周的光芒向外散開；畫上寫著「冬」、「三年喜迎高中校舍」、「慈悲心喜，日日好日」" width="801" height="1139">
+        </figure>
+        <div>
+          <p class="eyebrow">慈心華德福高中．115 學年冬季節慶</p>
+          <h1>慈悲心喜<br>日日好日<span class="sub">三年喜迎高中校舍</span></h1>
+          <p class="dates"><strong>冬季螺旋</strong>　12/21（一）～12/29（二）<br><strong>冬至搓湯圓</strong>　12/22（二）<br><strong>節慶集會</strong>　12/23（三）</p>
+        </div>
+      </div>
+      <div class="intent">
+      <h2>節慶意象</h2>
+      <p>冬至是一年裡夜最長的時候。夏天，大地把氣息向外呼出，萬物向著陽光生長、綻放；到了冬天，大地把氣息深深吸回來，種子在泥土裡安睡，生命的力量收藏在大地深處。外面的太陽一天比一天短，這正是我們內在的光該被點亮的時候。大地向內收，我們也跟著往內走，在安靜中回望自己走過的路，看見一路陪著走的人，再把這份感謝化成一盞燈，在心裡溫暖地亮著。</p>
+      <p>慈心的路，從來不是一條平坦的路。</p>
+      <p>十年來，高中校舍的計畫書少說寫了十本，到處找地方都找不到一塊能安身的地。最後來到蘇澳國中，看到的是一棟空了二十五年的教室：屋頂漏水，牆一摳水泥就整塊掉下來，地下室沒有燈，滿地是破碎的東西。那時有人忍不住問：<span class="quote">「為什麼我們都只能拿到這種地方？」</span></p>
+      <p>可是，就在那座廢墟的地下室旁，有一排老松樹。有人常在沒人的時候，站在樹下唱《老松樹》。</p>
+      <p>後來的事，是一整個社群一起創造出來的。四十多天的勞動假期，舊門板做成打卡板，掛滿志工預約的木片，總共超過七百人次回來建校。家長、老師和第一屆高中生一起清掉七大卡車的垃圾，搬水泥、打牆。舊窗框、舊桌腳拆下來重新組合，成了交誼廳的桌椅和吧檯。七、八十件檜木課桌椅從瓦礫裡被救出來。我們請蘇澳國中的退休老師回來，講蘇澳國中的舊故事，才知道當年的國中生每天從山上挑土下山，一擔一擔填出這片校地。大家不是去佔用別人的地方，而是接續前人的手。</p>
+      <p>在冬山校區，也有一樣的故事。前庭的小山丘是 772 車次、每車 7 立方米的土堆出來的。羅葉老師從拿筆的詩人變成拿鋤頭的總務主任，留下一句話：<span class="quote">「吾校吾土，脫胎換骨。」</span>夥伴們在羅葉老師家裡熬夜寫計畫，住在隔壁的純淑老師的大姐為大家做便當和晚餐。</p>
+      <p>那一年高中要搬到蘇澳，我們辦了一場傳火儀式。幼兒園點起一把火送到中小學，高中生再從蘇澳跑回來接火，帶到新的校舍。每間教室都點上蠟燭，一支大蠟燭點到天亮，創校的老師們一起守夜。這把心火，就這樣從最小的孩子傳到最大的孩子，從冬山傳到蘇澳。</p>
+      <p class="turn">今年的冬天，我們再次點亮一個光。</p>
+      <p class="practice"><b>冬季螺旋</b>　孩子手捧蠟燭，沿著龍柏和石頭圍出的路，慢慢走到中心點燈，再把光帶回外圈，留給後面的人。這就像是我們學校走過的路，從黑暗走向光，靠的不是一個人的力氣，是一個接一個把光傳下去。</p>
+      <p class="practice"><b>冬至搓湯圓</b>　粿粹在每個人手裡揉成圓，就像當年在廚房、在家裡一起吃飯、互相支持的那些日子。圓，是團圓，把大家聚集在一起。</p>
+      <p class="practice"><b>節慶集會</b>　我們用音樂、偶劇、戲劇相聚在一起，彼此祝福，彼此感恩。</p>
+      <p>我們邀請每個人，在今年冬天認識一個故事、記住一個名字。下次在校園裡遇見一位你還不認識的前輩，願你能點頭說一聲：<span class="quote">「謝謝你，謝謝你的付出。」</span></p>
+      <p>在蘇澳校區建高中的故事裡，曾經有人說：<span class="quote">「參與比目標更重要。」</span>我們無法無中生有，但可以把不完整的變得完整，把廢墟變成春風樓。過去和未來不是兩件事，每一個當下都是最重要的時刻。願我們在最長的夜裡守住心火，像老松樹一樣歷久強壯，帶著這份感恩，迎向高中的下一個三年。</p>
+      <p class="closing">慈悲心喜，日日好日。</p>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="#schedule">主要活動時程</a>
+        <a class="btn" href="#spiral">冬季螺旋</a>
+        <a class="btn" href="#thanks">全校感恩活動</a>
+      </div>
+    </section>
+
+    <section class="view thanks" id="view-thanks" aria-label="全校感恩活動" hidden>
+      <a class="back" href="#intent">← 回節慶意象</a>
+      <h2>全校感恩活動</h2>
+      <div class="verse">
+        <p>當白日漸短、黑夜漸長，大地把溫暖收進深處，我們也把目光轉向心裡。</p>
+        <p>我們<b>感恩</b>——感謝那些曾經彎下身來的手：挑土、搬磚、清理瓦礫、熬夜寫下計畫的人。是他們的意志，讓廢墟成為蘇澳谷中的慈心校舍，讓今天的我們有地方學習、成長。</p>
+        <p>我們<b>回顧</b>——回望高中校舍走過的路。在冬山，前庭的小山丘是一車一車的土堆起來的；在蘇澳，四十多天的勞動假期裡，舊門板成了掛滿志工木片的打卡板，舊窗框與舊桌腳重新組合成交誼廳的桌椅和吧檯，檜木課桌椅從瓦礫中被一張張救回。更早以前，蘇澳國中的孩子每天從山上挑土下山，一擔一擔填出這片校地；我們不是從零開始，而是接續前人的手。</p>
+        <p>那一年，幼兒園點起的火傳到中小學，高中生再從蘇澳跑回來接火，帶進新的校舍；每間教室點上蠟燭，一支大蠟燭陪著創校的老師們守到天亮。從冬山到蘇澳，從一把心火到每間教室的燭光，過去到現在始終沒有離開，它安靜地住在每一根梁柱、每一張課桌，也住在每一位走過這裡的人心中。</p>
+        <p>我們<b>祝福</b>——把心中的光，透過一張卡片、一句話語，傳給身邊的每一個人。願這份溫暖穿過最長的夜，照亮我們一起走向的下一個三年。</p>
+      </div>
+      <p class="lede">本次節慶的核心主題是「感恩、祝福與回顧」。全校以「感恩卡」與「感恩箱」，把溫暖的心意與祝福凝聚在一起，傳給身邊每一位護持校園的夥伴。</p>
+
+      <div class="day">
+        <div class="day-head"><div class="day-date">12/14（一）～<br>12/22（二）</div><div class="day-name">感恩卡投遞</div></div>
+        <div>
+          <ul class="items">
+            <li class="item"><span class="time">感恩箱</span><span>設在幸運草中庭</span></li>
+            <li class="item"><span class="time">參與人員</span><span>全校師生及慈心家長社群</span></li>
+            <li class="item"><span class="time">感恩對象</span><span>全校教職員、廚房叔叔阿姨、早期與近期協助建構校舍的夥伴與家長、家人，或身邊想表達感謝的任何人。</span></li>
+            <li class="item"><span class="time">創作形式</span><span>卡片規格與樣式不設限，歡迎發揮創意。<br><span class="who">低年級：可用圖畫表達感謝、由導師協助紀錄，或結合實體感恩行動送達。<br>中高年級與教職員：歡迎全校學生、行政同仁、導師及專科老師踴躍撰寫。</span></span></li>
+            <li class="item"><span class="time">署名方式</span><span>可具名、以班級集體名義，或匿名表達心意。</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="day">
+        <div class="day-head"><div class="day-date">12/14（一）起</div><div class="day-name">班級祈福牌</div></div>
+        <div>
+          <ul class="items">
+            <li class="item"><span class="time">掛置地點</span><span>班級願望祈福牌準備好後，掛在幸運草中庭。</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="day">
+        <div class="day-head"><div class="day-date">12/23（三）</div><div class="day-name">節慶當日呈現</div></div>
+        <div>
+          <ul class="items">
+            <li class="item"><span class="time">現場抽念分享</span><span>節慶戲劇與集會活動中，從感恩箱隨機抽出卡片現場朗讀，分享彼此的感謝。</span></li>
+            <li class="item"><span class="time">班級願望分享</span><span>各班在集會活動中分享「班級願望」。</span></li>
+            <li class="item"><span class="time">感恩牆展示</span><span>未在現場抽出的感恩卡，統一張貼於公佈欄，結合冬季節慶主視覺輪廓拼貼展示。</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="subnav"><a class="back" href="#intent">← 回節慶意象</a><a class="btn" href="#schedule">主要活動時程</a></div>
+    </section>
+
+    <section class="view schedule" id="view-schedule" aria-label="主要活動時程" hidden>
+      <a class="back" href="#intent">← 回節慶意象</a>
+      <h2>主要活動時程</h2>
+      <p class="lede">冬季節慶期間各日照常上班上課。</p>
+
+      <div class="day">
+        <div class="day-head"><div class="day-date">12/21（一）～<br>12/29（二）</div><div class="day-name">冬季螺旋</div></div>
+        <div>
+          <ul class="items">
+            <li class="item"><span class="time">依班級螺旋表</span><span><span class="what">各班冬季螺旋</span><br><span class="where">優二（室內）、低年段草地（室外）</span></span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="day">
+        <div class="day-head"><div class="day-date">12/22（二）</div><div class="day-name">冬至搓湯圓</div></div>
+        <div>
+          <p class="day-note">搓湯圓時間由導師安排，任課老師一同參與。</p>
+          <ul class="items">
+            <li class="item"><span class="time">09:00～09:30</span><span><span class="what">各班至廚房領粿粹</span><br><span class="where">廚房</span></span></li>
+            <li class="item"><span class="time">由導師安排</span><span><span class="what">各班搓湯圓、煮湯圓、吃湯圓</span><br><span class="where">各班教室</span></span></li>
+            <li class="item"><span class="time">主課時段</span><span><span class="what">行政及科任教師搓湯圓、煮湯圓</span><br><span class="where">大辦公室、烘焙教室</span></span></li>
+            <li class="item"><span class="time">大下課</span><span><span class="what">行政及科任教師湯圓點心</span><br><span class="where">大辦公室、烘焙教室</span></span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="day">
+        <div class="day-head"><div class="day-date">12/23（三）</div><div class="day-name">節慶集會與各班活動</div></div>
+        <div>
+          <p class="day-note">任課老師陪同班級參與節慶活動。</p>
+          <p class="day-note">家長參與各班活動時間以老師公告為主。</p>
+          <ul class="items">
+            <li class="item"><span class="time">09:00～09:40</span><span><span class="what">感恩音樂會</span> <span class="who">5～9 年級</span><br><span class="where">迎心樓</span></span></li>
+            <li class="item"><span class="time">09:00～09:30</span><span><span class="what">南瓜小小</span> <span class="who">3～4 年級</span><br><span class="where">視聽教室</span></span></li>
+            <li class="item"><span class="time">11:00～11:30</span><span><span class="what">南瓜小小</span> <span class="who">2 年級及 2 年級家長</span><br><span class="where">視聽教室</span></span></li>
+            <li class="item"><span class="time">上午</span><span><span class="what">光小孩偶劇</span> <span class="who">1 年級各班</span><br><span class="where">各班教室</span>
+              <ul class="slots"><li>08:30～09:00　1B</li><li>09:30～10:00　1A</li><li>11:00～11:30　1C</li></ul></span></li>
+            <li class="item"><span class="time">集會後～12:00</span><span><span class="what">班級活動</span></span></li>
+            <li class="item"><span class="time">12:00～13:30</span><span><span class="what">各班午餐、收拾</span><br><span class="where">各班教室</span></span></li>
+            <li class="item"><span class="time">13:30</span><span><span class="what">國中小放學</span></span></li>
+            <li class="item"><span class="time">14:00</span><span><span class="what">教師螺旋</span><br><span class="where">優一集合</span></span></li>
+            <li class="item"><span class="time">16:00</span><span><span class="what">高中蘇澳校區巡禮交流</span></span></li>
+            <li class="item"><span class="time">17:00</span><span><span class="what">高中蘇澳校區圍爐</span><br><span class="who">邀請冬山校區教師一同參與</span></span></li>
+            <li class="item"><span class="time">18:00</span><span><span class="what">高中自由舞台</span><br><span class="where">蘇澳校區</span></span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="subnav"><a class="back" href="#intent">← 回節慶意象</a><a class="btn" href="#spiral">冬季螺旋</a></div>
+    </section>
+
+    <section class="view spiral" id="view-spiral" aria-label="冬季螺旋" hidden>
+      <a class="back" href="#intent">← 回節慶意象</a>
+      <h2>冬季螺旋</h2>
+
+      <nav class="chips" aria-label="冬季螺旋分頁">
+        <a href="#spiral-meaning" data-sub="meaning">螺旋意涵</a>
+        <a href="#spiral-time" data-sub="time">班級螺旋時間表</a>
+        <a href="#spiral-flow" data-sub="flow">班級螺旋流程</a>
+        <a href="#spiral-indoor" data-sub="indoor">室內螺旋物品</a>
+        <a href="#spiral-outdoor" data-sub="outdoor">室外螺旋物品</a>
+        <a href="#spiral-instrument" data-sub="instrument">樂器借用</a>
+      </nav>
+
+      <div class="sub" id="sub-meaning">
+        <div class="meaning">
+          <figure class="meaning-art"><img src="img/spiral-gnomes.jpg" width="792" height="1134" alt="粉彩畫：冬夜裡，一群戴著彩色尖帽的小精靈手持燭光站在山丘上，背後是溫暖的金色光芒；畫上寫著「慈悲心喜，日日好日」、「三年喜迎高中校舍」"></figure>
+          <div class="meaning-text">
+            <h3>螺旋意涵</h3>
+            <p class="note">丁丁老師分享紀錄</p>
+            <h4>螺旋的自然幾何與生命生長曲線</h4>
+            <p>螺旋在幾何學裡有很多種形式，我們現在走的只是其中一種。在自然界與人體中，肌肉組織的形狀不是直線也不是圓圈，而是呈現螺旋狀。自然界的貝殼與鸚鵡螺等生物，也都展現出豐富的螺旋結構。</p>
+            <p>從幾何與數學的觀點來看，從斐波那契數列可以畫出鸚鵡螺螺旋與黃金螺旋，而最精準的則是對數螺旋，這些幾何結構組合出了生命的生長曲線。</p>
+            <p>生命來自於靈性世界，每個人來到世間所經驗的一切，在回歸時都會成為宇宙進化的一部分，個人的成長正是宇宙下一次進化的指數。這就是為什麼螺旋如此重要，也是每個人來到世界上極為關鍵的第一件事。</p>
+            <h4>螺旋的文化符號與精神象徵</h4>
+            <p>在傳統的走螺旋儀式中，孩子手上會拿著蘋果蠟燭，這源自於古老故事中蛇與蘋果的象徵。吃下蘋果代表人類離開靈性世界與神分開，因此紅色蘋果象徵著「入世」與人類的血液。</p>
+            <p>每個人拿著象徵「我是誰」生命印記的紅色蘋果來到地球，在走出去時點燃光芒。每一根點燃的光，對自己、對大眾以及對靈性世界而言，都是極為重要的生命之光。</p>
+            <p>在歐洲的華德福學校，地上鋪設螺旋時常使用長青樹，代表這份生長與生命力是永不枯萎的，每一個元素都有其深厚的意涵。走螺旋是普世的生命旅程，展現個人走向世間後，最終回歸並參與宇宙共同前進的命運。</p>
+            <h4>慈心的螺旋變化型（一）：年末祝福與導師心靈對話</h4>
+            <p>慈心華德福在傳統螺旋的基礎上，發展出了許多在地的變化型。</p>
+            <p>在早期形式中，孩子很小的時候就會一步一步勇敢走進螺旋中央。螺旋中央的人（通常由純淑奶奶或導師擔任）會穿著紅色衣服，象徵過年的喜氣，並給予孩子滿滿的祝福、說好話。中央的人有時會準備小禮物，或是讓孩子帶著這一年自己覺得最珍貴的收穫前來。</p>
+            <p>這是一種在年末獲得祝福、與自己及親近的導師進行「以心應心」親密對話的形式。</p>
+            <h4>慈心的螺旋變化型（二）：土地歷史與內在黑暗的看見</h4>
+            <p>冬季走螺旋非常適合走向內在的黑暗。冬天早晨六點起床時天空依然陰暗，這種氛圍適合人向內探索。</p>
+            <p>個人的生命經驗並非孤立存在，而是與這塊土地的歷史緊密交織在一起。台灣的民主與今日的生活並非理所當然，每一步踩踏的腳步與呼吸，都與過往的歷史互相連結。</p>
+            <p>走螺旋除了回顧自身生命，也可以回顧所踩踏的土地上發生的歷史與黑暗之處。唯有真誠地看見黑暗，人才能在黑暗中重新獲得光芒與力量，並找到自己能為這塊土地貢獻的意識與行動。</p>
+            <h4>高中部螺旋演進：從大營火到多元班級儀式</h4>
+            <ul class="plain">
+              <li><b>早期全校營火螺旋</b>　全校在下午四、五點一起進行大型營火螺旋。學生與家長自由進入營火螺旋，隨後排隊進入「許願屋」，接受純淑奶奶或老師的祝福，並領取小禮物（如水晶或團子蠟燭）。</li>
+              <li><b>後山時期</b>　大家沿著單行道步道安靜步行至營地平台，進入由木柱架起、如迷宮般高聳的營火螺旋，走完後摸黑下山。</li>
+              <li><b>高中生自我對話</b>　青少年走螺旋的時間較長，因此發展出由學生自行主持內在探索的儀式。</li>
+              <li><b>班級自主創作</b>　有班級在完成奧德賽課程後，前往烏石港海邊架設海邊螺旋，結合自己創作的歌曲與火的活動；畢業班則選擇在蘇澳校區走螺旋，透過儀式與自身的學習記憶溫柔共處、道別。</li>
+            </ul>
+            <h4>結語</h4>
+            <p>從自然界的生長曲線、蘋果蠟燭與長青樹的象徵，到慈心在地長出的年末祝福、對土地歷史的回望，以及高中部的營火與班級自主儀式，螺旋始終是一段走向內在、再帶著光回到世間的生命旅程。冬季走進螺旋，是在黑暗中真誠地看見自己與這塊土地，並在其中重新獲得光芒與力量。每一根點燃的光，對自己、對大眾以及對靈性世界而言，都是極為重要的生命之光；每個人在世間所經驗的一切，最終也將回歸，並參與宇宙共同前進。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub" id="sub-time" hidden>
+        <h3>班級螺旋時間表</h3>
+        <h4>室內螺旋．優二教室</h4>
+        <div class="table-wrap">
+          <table class="grid">
+            <thead><tr><th scope="col">時間</th><th scope="col">12/21（一）</th><th scope="col">12/22（二）</th><th scope="col">12/23（三）</th><th scope="col">12/24（四）</th><th scope="col">12/28（一）</th><th scope="col">12/29（二）</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">08:30～09:20</th><td>2B<span>手鐘</span></td><td class="off" rowspan="2">冬至湯圓</td><td class="off" rowspan="2">冬季節慶</td><td>2C<span>手鐘</span></td><td></td><td></td></tr>
+              <tr><th scope="row">09:30～10:20</th><td>2A<span>手鐘</span></td><td>1C<span>手鐘</span></td><td>1B<span>手鐘</span></td><td>1A<span>手鐘</span></td></tr>
+              <tr><th scope="row">16:00～16:50</th><td>4A<span>手鐘</span></td><td>5A<span>手鐘</span></td><td></td><td>4B<span>手鐘</span></td><td>6B<span>玄空鼓</span></td><td class="off">中午前室內布置善後</td></tr>
+              <tr><th scope="row">17:00～17:50</th><td>6C<span>玄空鼓</span></td><td>5B<span>玄空鼓</span></td><td>4C<span>手鐘</span></td><td>家長場</td><td></td><td></td></tr>
+              <tr><th scope="row">18:00～18:50</th><td></td><td></td><td></td><td></td><td>9B<span>玄空鼓</span></td><td></td></tr>
+              <tr class="duty"><th scope="row">處室輪值</th><td>學發處</td><td>總務處</td><td>輔導處</td><td>教務處</td><td>副校長室</td><td>學務處</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h4>室外螺旋．低年段草地</h4>
+        <div class="table-wrap">
+          <table class="grid">
+            <thead><tr><th scope="col">時間</th><th scope="col">12/21（一）</th><th scope="col">12/22（二）</th><th scope="col">12/23（三）</th><th scope="col">12/24（四）</th><th scope="col">12/28（一）</th><th scope="col">12/29（二）</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">17:30～18:20</th><td>9C<span>手鐘</span></td><td>3C<span>手鐘＋玄空鼓</span></td><td>3A<span>手鐘</span></td><td>6A<span>手鐘</span></td><td>7A<span>手鐘＋玄空鼓</span></td><td>5C<span>手鐘</span></td></tr>
+              <tr><th scope="row">18:30～19:20</th><td>8B<span>玄空鼓</span></td><td>7B</td><td>3B<span>手鐘</span></td><td></td><td>8A<span>手鐘＋玄空鼓</span></td><td class="off">雨備</td></tr>
+              <tr><th scope="row">19:30～20:20</th><td>12B<span>玄空鼓</span></td><td>7C</td><td>9A<span>手鐘</span></td><td></td><td>8C<span>手鐘＋玄空鼓</span></td><td class="off">雨備</td></tr>
+              <tr class="duty"><th scope="row">處室輪值</th><td>學發處</td><td>總務處</td><td>輔導處</td><td>教務處</td><td>副校長室</td><td>學務處</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">12/25（五）行憲紀念日放假，不排場次。</p>
+      </div>
+
+      <div class="sub" id="sub-flow" hidden>
+        <h3>班級螺旋流程</h3>
+        <div class="flows">
+          <div class="flow">
+            <h4>每時段第一場班級</h4>
+            <ol><li>至森禾坊領螺旋材料箱、至學務處幸運草辦公室借用樂器</li><li>清點螺旋箱材料</li><li>閱讀使用說明</li><li>班級工作人員布置班級螺旋</li><li>進行走螺旋活動</li><li>收拾班級自備的蠟燭、歸還樂器</li></ol>
+          </div>
+          <div class="flow">
+            <h4>中間場班級</h4>
+            <ol><li>至學務處幸運草辦公室借用樂器</li><li>班級工作人員布置班級螺旋</li><li>進行走螺旋活動</li><li>收拾班級自備的蠟燭、歸還樂器</li></ol>
+          </div>
+          <div class="flow">
+            <h4>每時段最後一場班級</h4>
+            <ol><li>至學務處幸運草辦公室借用樂器</li><li>班級工作人員布置班級螺旋</li><li>進行走螺旋活動</li><li>收拾班級自備的蠟燭</li><li>清點螺旋箱材料</li><li>將螺旋箱送回森禾坊、歸還樂器（如學務處幸運草辦公室行政老師已離開，請將樂器放在森禾坊桌上）</li></ol>
+          </div>
+        </div>
+        <p class="note">處室行政老師晚間值班到 21:00。班級螺旋加上收拾時間如果會超過 21:00，請主動與學務處幸運草辦公室輪值的值班老師確認撤場工作。如有任何緊急狀況及問題，請洽詢在學務處幸運草辦公室輪值的值班老師。</p>
+
+        <h4>螺旋材料箱領取時間與地點</h4>
+        <div class="table-wrap">
+          <table class="grid narrow">
+            <thead><tr><th scope="col">進行時段</th><th scope="col">領取材料箱時段</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">室內場 上午 08:30</th><td>當天上午 08:00～08:30</td></tr>
+              <tr><th scope="row">室內場 下午 16:00</th><td>當天下午 15:00～15:30</td></tr>
+              <tr><th scope="row">室外場 17:30</th><td>當天下午 16:30～17:00</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">領取與送回地點都在森禾坊。每時段最後一場班級，請記得收拾蠟燭，並把螺旋材料箱送回森禾坊。</p>
+
+        <h4>室內外螺旋</h4>
+        <ul class="plain">
+          <li>每日第一場班級領螺旋材料箱時，一併領取主布置，並請家長協助布置。</li>
+          <li>中間場的班級，替換用完的鋁殼蠟燭即可。</li>
+          <li>最後一場班級請檢查燭火是否完全熄滅，並把螺旋中的材料箱收回森禾坊。</li>
+          <li>室外場最後一個走完螺旋的班級，需把車道上的 7 個角錐收回。</li>
+        </ul>
+        <div class="figs"><figure><img src="img/cones.jpg" width="1200" height="900" alt="夜間的幸運草車道，照片上標出 1 到 7 號角錐的擺放位置" loading="lazy"><figcaption>車道角錐擺放位置</figcaption></figure></div>
+      </div>
+
+      <div class="sub" id="sub-indoor" hidden>
+        <h3>室內螺旋物品說明</h3>
+        <h4>室內螺旋材料箱（1 中）</h4>
+        <ul class="plain">
+          <li>玻璃燭杯 40 個（內含鋁殼蠟燭 40 個，放到木塊燭台上）</li>
+          <li>白色提燈 4 個（內含鋁殼蠟燭 4 個，螺旋出入口用）</li>
+          <li>主布置的三根大蠟燭</li>
+          <li>備用鋁殼蠟燭 44 個（全新鋁殼蠟燭約可使用四小時）</li>
+          <li>長蠟燭（含握把）2 支、點火槍 2 支</li>
+          <li>螺旋說明一份，放在室內螺旋箱蓋子上的資料袋中</li>
+        </ul>
+        <div class="figs compact"><figure class="wide"><img src="img/indoor-layout.jpg" width="1200" height="901" alt="優二室內螺旋全景，標示螺旋入口、出口、水桶與滅火器、班級等候區與優二出入口" loading="lazy"><figcaption>優二室內螺旋配置：入口、出口、等候區、滅火器位置</figcaption></figure><figure><img src="img/long-candle.jpg" width="675" height="1200" alt="手握著木製握把的紅色長蠟燭" loading="lazy"><figcaption>長蠟燭（含握把）</figcaption></figure></div>
+        <h4>提示</h4>
+        <ul class="plain">
+          <li>每時段第一場螺旋的班級，請檢查是否需要更換鋁殼小蠟燭。</li>
+          <li>地板貼有螺旋擺放的膠帶記號，請勿撕除。</li>
+          <li>特別留意蠟油燙手，並避免滴落地板。</li>
+          <li>前方放置 2 個滅火器、水桶、濕抹布以防萬一。</li>
+        </ul>
+        <h4>最後一個班級收拾</h4>
+        <ul class="plain">
+          <li>務必確認所有蠟燭燭火熄滅（含主布置的蠟燭）。</li>
+          <li>將所有蠟燭、玻璃燭杯、白色提燈、打火機、握把、說明等物品放入螺旋材料箱，移至森禾坊。</li>
+          <li>其餘物品留在原地：主布置（不含蠟燭）、木塊燭台、布、龍柏葉、聖誕紅盆栽。</li>
+          <li>晚上場結束收拾時可以開場館內的燈，但請保持寧靜，室外螺旋正在進行中。</li>
+          <li>收蠟燭時等蠟油凝固再移動；若有潑出在地上，請用熱水擦拭。</li>
+          <li>收拾完畢離開時，先關燈，再打開窗簾。</li>
+        </ul>
+      </div>
+
+      <div class="sub" id="sub-outdoor" hidden>
+        <h3>室外螺旋物品說明</h3>
+        <h4>室外螺旋材料箱（1 大 1 小）</h4>
+        <ul class="plain">
+          <li><b>大螺旋材料箱</b>　白色提燈 40 個（內含鋁殼蠟燭 40 個）。每天第一場螺旋的班級，請檢查是否需要更換鋁殼小蠟燭。</li>
+          <li><b>小螺旋材料箱</b>　主布置的五根大蠟燭、長蠟燭（含握把）2 支、點火槍 3 支、備用鋁殼蠟燭 60 個（全新厚鋁殼蠟燭約可使用四小時；備用 40 個，另放 20 個以防雨天澆熄無法點燃）。</li>
+          <li>螺旋說明一份，放在小螺旋箱蓋子上的資料袋中。</li>
+        </ul>
+        <div class="figs compact"><figure><img src="img/outdoor-main.jpg" width="1005" height="1200" alt="室外主布置：松果、聖誕紅與繡球花圍繞五根高低不同的紫色大蠟燭，上方有一頂斗笠" loading="lazy"><figcaption>室外主布置：留意蠟燭的高低配置</figcaption></figure><figure><img src="img/outdoor-main-2.jpg" width="1200" height="541" alt="主布置近照：三根紫色與粉色大蠟燭立在底座上" loading="lazy"><figcaption>主布置的大蠟燭與底座</figcaption></figure><figure><img src="img/long-candle.jpg" width="675" height="1200" alt="手握著木製握把的紅色長蠟燭" loading="lazy"><figcaption>長蠟燭（含握把）</figcaption></figure></div>
+        <h4>主布置提示</h4>
+        <ul class="plain">
+          <li>留意蠟燭的高低配置。</li>
+          <li>主布置要移動時，請務必先把 3 根大蠟燭從底座輕輕拿起，等主布置移到定位，再把蠟燭放回固定的底座。</li>
+        </ul>
+        <h4>場地設備</h4>
+        <ul class="plain">
+          <li>長桌兩張、黑色塑膠椅三張。一張長桌在烘焙教室門口旁，一張在幸運草辦公室後門旁，供擺放班級蠟燭與樂器。</li>
+          <li>幸運草辦公室後門旁另放置滅火器、水桶、濕抹布以防萬一。</li>
+        </ul>
+        <div class="figs compact"><figure><img src="img/outdoor-table.jpg" width="1200" height="900" alt="幸運草辦公室後門旁靠牆放著塑膠椅、長桌、水桶與滅火器" loading="lazy"><figcaption>長桌、塑膠椅、水桶與滅火器</figcaption></figure></div>
+        <h4>結束時</h4>
+        <ul class="plain">
+          <li>把大、小螺旋箱原有的物品裝回箱內，與中間的主布置一起送回森禾坊；長桌、塑膠椅回復原位。</li>
+        </ul>
+      </div>
+
+      <div class="sub" id="sub-instrument" hidden>
+        <h3>樂器借用說明</h3>
+        <ul class="plain">
+          <li>請到學務處幸運草辦公室，仁謙、可欣老師座位後方的櫃子上領取樂器，並填寫登記表。</li>
+          <li>每一場次使用樂器請依事先登記借用，確認領取時間，並與下一班做好交接。</li>
+          <li>每一場結束，請把樂器放回學務處，並填寫歸還表。</li>
+          <li>樂器使用注意事項影片：<a href="https://drive.google.com/drive/folders/1VmfdpPEs7Ng0_1_BDW1_8Z-_ey4NMgfD?usp=share_link" target="_blank" rel="noopener">雲端資料夾</a></li>
+        </ul>
+        <div class="instruments">
+          <div class="inst">
+            <h4>玄空鼓</h4>
+            <p>內容物：玄空鼓 1 個、鼓棒 2 支、套子 1 個。歸還前請確認內容物收齊。</p>
+            <div class="figs two"><figure><img src="img/drum-shelf.jpg" width="1200" height="901" alt="學務處櫃子，紅框標出上層兩格放玄空鼓的位置" loading="lazy"><figcaption>櫃子上層：玄空鼓</figcaption></figure><figure><img src="img/drum.jpg" width="1200" height="900" alt="黑色玄空鼓、兩支鼓棒與紫色收納套" loading="lazy"><figcaption>玄空鼓、鼓棒 2 支、套子</figcaption></figure></div>
+          </div>
+          <div class="inst">
+            <h4>手鐘（音棒鐘）</h4>
+            <p>手鐘 5 支。請勿用手碰觸藍色部分及金屬，請勿用手鐘互敲。建議高年段使用低音組手鐘。收納時請將藍色朝上。</p>
+            <div class="figs two"><figure><img src="img/bells-shelf.jpg" width="1200" height="900" alt="學務處櫃子，紅框標出下層兩個籃子放手鐘的位置" loading="lazy"><figcaption>櫃子下層：手鐘</figcaption></figure><figure><img src="img/bells.jpg" width="900" height="1200" alt="籃子裡藍布上放著標有音名的手鐘，牌子寫手鐘（低音）" loading="lazy"><figcaption>手鐘（低音組），藍色朝上收納</figcaption></figure></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="subnav"><a class="back" href="#intent">← 回節慶意象</a><a class="btn" href="#schedule">主要活動時程</a></div>
+    </section>
+  </main>
+
+  <footer>慈心華德福高中 115 學年冬季節慶<br>慈悲心喜，日日好日<br>三年喜迎高中校舍</footer>
+</div>
+
+<script>
+  (function () {
+    var views = ["intent", "schedule", "spiral", "thanks"];
+    var subsOf = {
+      spiral: ["meaning", "time", "flow", "indoor", "outdoor", "instrument"]
+    };
+    function show() {
+      var h = location.hash.replace("#", "");
+      var name = h, sub = null;
+      var dash = h.indexOf("-");
+      if (dash > 0 && subsOf[h.slice(0, dash)]) { name = h.slice(0, dash); sub = h.slice(dash + 1); }
+      if (views.indexOf(name) === -1) name = "intent";
+      if (subsOf[name] && subsOf[name].indexOf(sub) === -1) sub = subsOf[name][0];
+      views.forEach(function (v) {
+        document.getElementById("view-" + v).hidden = v !== name;
+      });
+      Object.keys(subsOf).forEach(function (v) {
+        subsOf[v].forEach(function (s) {
+          document.getElementById("sub-" + s).hidden = !(v === name && s === sub);
+        });
+      });
+      document.querySelectorAll("#view-" + name + " .chips a").forEach(function (a) {
+        if (a.dataset.sub === sub) a.setAttribute("aria-current", "page");
+        else a.removeAttribute("aria-current");
+      });
+    }
+    window.addEventListener("hashchange", function () {
+      var before = document.querySelector("section.view:not([hidden])");
+      show();
+      var after = document.querySelector("section.view:not([hidden])");
+      var c = after && after.querySelector(".chips");
+      if (c && before === after) {
+        if (c.getBoundingClientRect().top < 0) c.scrollIntoView();
+      } else {
+        window.scrollTo(0, 0);
+      }
+    });
+    show();
+  })();
+</script>
+
+</body>
+</html>
